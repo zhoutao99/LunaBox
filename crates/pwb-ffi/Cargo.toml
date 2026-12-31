@@ -1,0 +1,39 @@
+[package]
+name = "pwb-ffi"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.78"
+description = "C ABI bridge used by the LunaBox Flutter application"
+license = "MIT"
+
+[lib]
+name = "pwb_ffi"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+base64 = "=0.22.0"
+pwb-core = { path = "../pwb-core" }
+serde_json = "=1.0.107"
+uuid = "=1.4.1"
+zeroize = "=1.6.0"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+rfd = { version = "=0.15.4", default-features = false, features = ["common-controls-v6"] }
+windows-sys = { version = "=0.59.0", features = [
+    "Win32_Foundation",
+    "Win32_Security_Cryptography",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+] }
+windows = { version = "=0.53.0", features = [
+    "Foundation",
+    "Security_Credentials_UI",
+    "Win32_Foundation",
+    "Win32_System_Threading",
+    "Win32_System_WinRT",
+    "Win32_UI_WindowsAndMessaging",
+] }
+windows-core = "=0.53.0"
+[dev-dependencies]
+serde_json = "=1.0.107"
+tempfile = "=3.9.0"

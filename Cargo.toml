@@ -1,0 +1,3 @@
+[workspace]
+members = ["crates/pwb-core", "crates/pwb-ffi"]
+resolver = "2"
